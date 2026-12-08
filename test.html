@@ -1,1 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ryan Piselli — Apps, Games & Writing</title>
+  <meta name="description" content="Official hub for Ryan Piselli's mobile apps, indie games, and novels." />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131822;
+      --surface-hover: #19202e;
+      --border: #232c3d;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --badge-app: #38bdf8;
+      --badge-game: #34d399;
+      --badge-book: #f59e0b;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Header / Hero */
+    header {
+      padding: 3rem 0 2.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .bio {
+      max-width: 640px;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* Venture Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      background: var(--surface-hover);
+      border-color: #36445e;
+    }
+
+    .card-top {
+      margin-bottom: 1.5rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .tag-game {
+      color: var(--badge-game);
+      background: rgba(52, 211, 153, 0.12);
+    }
+
+    .tag-app {
+      color: var(--badge-app);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .tag-book {
+      color: var(--badge-book);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .card-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .card:hover .card-link span {
+      transform: translateX(3px);
+    }
+
+    .card-link span {
+      transition: transform 0.18s ease;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">piselli.us</div>
+      <h1>Ryan Piselli</h1>
+      <p class="bio">
+        Indie app developer, game creator, and novelist. Explore my current mobile applications, arcade games, and written works below.
+      </p>
+    </header>
+
+    <main>
+      <div class="section-header">
+        <h2>Apps & Mobile Games</h2>
+      </div>
+
+      <section class="grid">
+        <!-- Pulse -->
+        <a class="card" href="https://pulseekggame.com" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="tag tag-game">iOS & Android Game</span>
+            <h3>Pulse</h3>
+            <p>
+              A minimalist, EKG-themed one-touch arcade game. Time your taps, survive rising frequencies, and unlock commendations.
+            </p>
+          </div>
+          <div class="card-link">Visit product page <span>→</span></div>
+        </a>
+
+        <!-- Short Circuit -->
+        <a class="card" href="https://rjpiselli.github.io/shortcircuit-publications/" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="tag tag-game">iOS Arcade Game</span>
+            <h3>Short Circuit</h3>
+            <p>
+              Navigate high-voltage PCB traces in a fast-paced circuit-board maze runner. Climb the ranks from Solder Slinger to Ohm Land Security.
+            </p>
+          </div>
+          <div class="card-link">Visit product page <span>→</span></div>
+        </a>
+
+        <!-- Little Things -->
+        <a class="card" href="https://rjpiselli.github.io/little-things-support/" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="tag tag-app">iOS & Android App</span>
+            <h3>Little Things</h3>
+            <p>
+              Thoughtful, randomized reminders designed to help you stay intentional with the people and moments that matter most.
+            </p>
+          </div>
+          <div class="card-link">Visit product page <span>→</span></div>
+        </a>
+      </section>
+
+      <div class="section-header">
+        <h2>Books & Writing</h2>
+      </div>
+
+      <section class="grid">
+        <!-- The Dark Before the Dawn -->
+        <a class="card" href="https://thedarkbeforethedawn.com" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="tag tag-book">Novel</span>
+            <h3>The Dark Before the Dawn</h3>
+            <p>
+              Official home for the novel—featuring synopsis details, updates, and reader resources.
+            </p>
+          </div>
+          <div class="card-link">Explore the book <span>→</span></div>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Ryan Piselli. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="mailto:ryan@piselli.us">Contact</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
