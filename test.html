@@ -3,23 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Piselli Ventures — Apps, Writing & Coaching</title>
-  <meta name="description" content="Official hub for Piselli Ventures—mobile apps, indie games, novels, and youth wrestling." />
+  <title>Piselli Ventures — Header Animation Preview</title>
   <style>
     :root {
       --bg: #07090e;
       --surface: #0f141f;
-      --surface-elevated: #141b29;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-bright: rgba(56, 189, 248, 0.38);
+      --border: rgba(148, 163, 184, 0.16);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.25);
-      --badge-app: #38bdf8;
-      --badge-game: #34d399;
-      --badge-book: #fbbf24;
-      --badge-club: #fb7185;
     }
 
     * {
@@ -35,12 +27,9 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-      padding: 2rem 1.25rem 4.5rem;
+      padding: 3rem 1.25rem 5rem;
     }
 
-    /* Subtle architectural grid + ambient top glow */
     body::before {
       content: "";
       position: fixed;
@@ -59,598 +48,306 @@
       margin: 0 auto;
     }
 
-    /* Header / Hero */
-    header {
-      padding: 2.75rem 0 2rem;
-      margin-bottom: 2.25rem;
-      position: relative;
+    .preview-intro {
+      margin-bottom: 3rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.25rem;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.78rem;
+    .preview-intro h1 {
+      font-size: 1.5rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      margin-bottom: 0.35rem;
+    }
+
+    .preview-intro p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .option-block {
+      background: rgba(15, 20, 31, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.25rem 2rem 2.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .option-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      padding: 0.3rem 0.75rem;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 0.25rem 0.65rem;
       border-radius: 999px;
+      margin-bottom: 1.5rem;
     }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 8px #34d399;
-      animation: pulseDot 2.4s infinite ease-in-out;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
-
-    h1 {
-      font-size: clamp(2.5rem, 6vw, 3.85rem);
+    .hero-title {
+      font-size: clamp(2.3rem, 5.5vw, 3.5rem);
       font-weight: 800;
       letter-spacing: -0.035em;
       line-height: 1.06;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
       background: linear-gradient(135deg, #ffffff 30%, #93c5fd 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .bio {
+    .hero-bio {
       max-width: 640px;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       color: var(--text-muted);
       margin-bottom: 2rem;
     }
 
-    /* Animated Signal / Circuit Divider */
-    .signal-divider {
+    /* =========================================
+       OPTION 1: CONVERGENCE CONDUIT
+       ========================================= */
+    .conduit-divider {
       width: 100%;
-      height: 36px;
+      height: 44px;
       display: block;
       overflow: visible;
     }
 
-    .signal-base {
+    .conduit-base {
       stroke: rgba(148, 163, 184, 0.18);
-      stroke-width: 1.5;
+      stroke-width: 1.4;
       fill: none;
     }
 
-    .signal-trace {
-      stroke: url(#pulseGradient);
-      stroke-width: 2.25;
+    .conduit-node {
+      fill: #0f141f;
+      stroke-width: 2;
+    }
+
+    .conduit-stream {
+      fill: none;
+      stroke-width: 2.2;
       stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-      stroke-dasharray: 180 820;
-      animation: travelSignal 4.5s linear infinite;
-      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.75));
+      stroke-dasharray: 160 880;
+      animation: flowConduit 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
-    @keyframes travelSignal {
-      0% { stroke-dashoffset: 1000; }
+    .stream-apps {
+      stroke: url(#gradApps);
+      filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.65));
+    }
+
+    .stream-books {
+      stroke: url(#gradBooks);
+      animation-delay: -1.4s;
+      filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.55));
+    }
+
+    .stream-club {
+      stroke: url(#gradClub);
+      animation-delay: -2.8s;
+      filter: drop-shadow(0 0 5px rgba(251, 113, 133, 0.55));
+    }
+
+    @keyframes flowConduit {
+      0% { stroke-dashoffset: 1040; }
       100% { stroke-dashoffset: 0; }
     }
 
-    /* Collapsible Sections */
-    details.venture-section {
-      background: linear-gradient(180deg, rgba(20, 27, 41, 0.72) 0%, rgba(13, 18, 28, 0.85) 100%);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      margin-bottom: 1.25rem;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
-    }
-
-    details.venture-section:hover {
-      border-color: rgba(148, 163, 184, 0.28);
-    }
-
-    details.venture-section[open] {
-      border-color: rgba(56, 189, 248, 0.35);
-      box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.65), 0 0 24px -8px rgba(56, 189, 248, 0.16);
-    }
-
-    summary.section-toggle {
-      list-style: none;
-      cursor: pointer;
-      padding: 1.35rem 1.65rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      user-select: none;
-    }
-
-    summary.section-toggle::-webkit-details-marker {
-      display: none;
-    }
-
-    .section-title-group {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
-
-    .section-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--accent);
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    summary.section-toggle:hover .section-icon {
-      transform: scale(1.06);
-      background: rgba(56, 189, 248, 0.12);
-    }
-
-    .icon-books { color: var(--badge-book); }
-    .icon-club { color: var(--badge-club); }
-
-    summary.section-toggle h2 {
-      font-size: 1.22rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      transition: color 0.15s ease;
-    }
-
-    summary.section-toggle:hover h2 {
-      color: #ffffff;
-    }
-
-    .count-pill {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      background: rgba(7, 9, 14, 0.7);
-      border: 1px solid var(--border);
-      padding: 0.18rem 0.6rem;
-      border-radius: 999px;
-    }
-
-    .chevron-wrap {
-      width: 32px;
+    /* =========================================
+       OPTION 2: ORBITAL HORIZON / AURORA SWEEP
+       ========================================= */
+    .horizon-wrapper {
+      position: relative;
+      width: 100%;
       height: 32px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 255, 255, 0.03);
-      transition: background-color 0.2s ease;
-    }
-
-    summary.section-toggle:hover .chevron-wrap {
-      background: rgba(56, 189, 248, 0.12);
-    }
-
-    .chevron {
-      width: 18px;
-      height: 18px;
-      color: var(--text-muted);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s ease;
-    }
-
-    details.venture-section[open] .chevron {
-      transform: rotate(180deg);
-      color: var(--accent);
-    }
-
-    .section-content {
-      padding: 0.25rem 1.65rem 1.65rem;
-      animation: slideReveal 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes slideReveal {
-      from {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .section-note {
-      margin-top: 1.2rem;
-      padding-top: 0.95rem;
-      border-top: 1px dashed rgba(148, 163, 184, 0.15);
-      font-size: 0.85rem;
-      color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 0.45rem;
     }
 
-    .section-note a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .section-note a:hover {
-      text-decoration: underline;
-    }
-
-    /* Venture Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .card {
+    .horizon-track {
       position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.55rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-decoration: none;
-      color: inherit;
-      overflow: hidden;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    /* Interactive cursor spotlight */
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        380px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
-        rgba(56, 189, 248, 0.11),
-        transparent 65%
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        rgba(148, 163, 184, 0.05) 0%,
+        rgba(148, 163, 184, 0.32) 25%,
+        rgba(148, 163, 184, 0.32) 75%,
+        rgba(148, 163, 184, 0.05) 100%
       );
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
+      overflow: visible;
     }
 
-    .card:hover::before {
-      opacity: 1;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(56, 189, 248, 0.42);
-      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.7);
-    }
-
-    .card-book:hover { border-color: rgba(251, 191, 36, 0.45); }
-    .card-book::before {
-      background: radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(251, 191, 36, 0.11), transparent 65%);
-    }
-
-    .card-club:hover { border-color: rgba(251, 113, 133, 0.45); }
-    .card-club::before {
-      background: radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(251, 113, 133, 0.12), transparent 65%);
-    }
-
-    .card-top {
-      margin-bottom: 1.5rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      padding: 0.26rem 0.65rem;
+    .horizon-sweep {
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 26%;
+      height: 3px;
       border-radius: 999px;
-      margin-bottom: 0.95rem;
+      background: linear-gradient(90deg, transparent, #38bdf8 45%, #a5f3fc 75%, transparent);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.85), 0 0 28px rgba(56, 189, 248, 0.4);
+      animation: sweepHorizon 4.6s ease-in-out infinite alternate;
     }
 
-    .tag-game {
-      color: var(--badge-game);
-      background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.24);
+    .horizon-node {
+      position: absolute;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #07090e;
+      border: 1.5px solid #38bdf8;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
     }
 
-    .tag-app {
-      color: var(--badge-app);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.24);
+    .node-1 { left: 22%; border-color: #38bdf8; }
+    .node-2 { left: 50%; border-color: #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.5); }
+    .node-3 { left: 78%; border-color: #fb7185; box-shadow: 0 0 8px rgba(251, 113, 133, 0.5); }
+
+    @keyframes sweepHorizon {
+      0% { left: 2%; opacity: 0.65; }
+      50% { opacity: 1; }
+      100% { left: 72%; opacity: 0.65; }
     }
 
-    .tag-book {
-      color: var(--badge-book);
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.24);
-    }
-
-    .tag-club {
-      color: var(--badge-club);
-      background: rgba(251, 113, 133, 0.12);
-      border: 1px solid rgba(251, 113, 133, 0.24);
-    }
-
-    .card h3 {
-      font-size: 1.32rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.015em;
-      color: #ffffff;
-    }
-
-    .card p {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-    }
-
-    .card-link {
+    /* =========================================
+       OPTION 3: GEOMETRIC KINETIC WAVE
+       ========================================= */
+    .wave-divider {
+      width: 100%;
+      height: 44px;
+      overflow: hidden;
       position: relative;
-      z-index: 1;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
     }
 
-    .card-book .card-link { color: var(--badge-book); }
-    .card-club .card-link { color: var(--badge-club); }
-
-    .card:hover .card-link span {
-      transform: translateX(4px);
+    .wave-svg {
+      width: 200%;
+      height: 100%;
+      display: block;
     }
 
-    .card-link span {
-      transition: transform 0.2s ease;
+    .wave-primary {
+      fill: none;
+      stroke: url(#waveGrad1);
+      stroke-width: 2;
+      animation: driftWave 7s linear infinite;
+      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
     }
 
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      margin-top: 3rem;
-      padding-top: 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      font-size: 0.875rem;
-      color: var(--text-muted);
+    .wave-secondary {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.24);
+      stroke-width: 1.3;
+      animation: driftWaveReverse 11s linear infinite;
     }
 
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
+    @keyframes driftWave {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
-    .footer-links a {
-      color: var(--text-main);
-      text-decoration: none;
-      font-weight: 500;
-      padding: 0.4rem 0.85rem;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .footer-links a:hover {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.1);
+    @keyframes driftWaveReverse {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="top-bar">
-        <div class="eyebrow">
-          <span class="status-dot"></span>
-          piselli.us
-        </div>
-      </div>
+    <div class="preview-intro">
+      <h1>Header Graphic Comparison — Piselli Ventures</h1>
+      <p>Preview all three animated header dividers below in context, then let me know which one you want on your live landing page.</p>
+    </div>
 
-      <h1>Piselli Ventures</h1>
-      <p class="bio">
-        The creative and entrepreneurial hub of Ryan Piselli—spanning mobile applications, indie games, novels, and youth wrestling. Select a category below to explore active ventures.
+    <!-- OPTION 1 -->
+    <section class="option-block">
+      <div class="option-label">Option 1 — Convergence Conduit (3 Streams Merging into 1)</div>
+      <h2 class="hero-title">Piselli Ventures</h2>
+      <p class="hero-bio">
+        The creative and entrepreneurial hub of Ryan Piselli—spanning mobile applications, indie games, novels, and youth wrestling.
       </p>
 
-      <!-- Signature Animated Pulse / Circuit Line -->
-      <svg class="signal-divider" viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true">
+      <svg class="conduit-divider" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <linearGradient id="pulseGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id="gradApps" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
-            <stop offset="50%" stop-color="#38bdf8" stop-opacity="1" />
-            <stop offset="85%" stop-color="#34d399" stop-opacity="1" />
+            <stop offset="55%" stop-color="#38bdf8" stop-opacity="1" />
             <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
           </linearGradient>
+          <linearGradient id="gradBooks" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#fbbf24" stop-opacity="0" />
+            <stop offset="55%" stop-color="#fbbf24" stop-opacity="1" />
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="gradClub" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#fb7185" stop-opacity="0" />
+            <stop offset="55%" stop-color="#fb7185" stop-opacity="1" />
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+          </linearGradient>
         </defs>
-        <!-- Static base track -->
-        <path class="signal-base" d="M 0 18 L 210 18 L 222 18 L 230 6 L 240 31 L 250 11 L 258 22 L 266 18 L 490 18 L 502 10 L 535 10 L 547 18 L 760 18 L 772 26 L 805 26 L 817 18 L 1000 18" />
-        <!-- Animated energy pulse -->
-        <path class="signal-trace" d="M 0 18 L 210 18 L 222 18 L 230 6 L 240 31 L 250 11 L 258 22 L 266 18 L 490 18 L 502 10 L 535 10 L 547 18 L 760 18 L 772 26 L 805 26 L 817 18 L 1000 18" />
+
+        <path class="conduit-base" d="M 8 6 L 140 6 C 210 6, 230 22, 300 22 L 1000 22" />
+        <path class="conduit-base" d="M 8 22 L 1000 22" />
+        <path class="conduit-base" d="M 8 38 L 140 38 C 210 38, 230 22, 300 22 L 1000 22" />
+
+        <path class="conduit-stream stream-apps" d="M 8 6 L 140 6 C 210 6, 230 22, 300 22 L 1000 22" />
+        <path class="conduit-stream stream-books" d="M 8 22 L 1000 22" />
+        <path class="conduit-stream stream-club" d="M 8 38 L 140 38 C 210 38, 230 22, 300 22 L 1000 22" />
+
+        <circle class="conduit-node" cx="8" cy="6" r="3.5" stroke="#38bdf8" />
+        <circle class="conduit-node" cx="8" cy="22" r="3.5" stroke="#fbbf24" />
+        <circle class="conduit-node" cx="8" cy="38" r="3.5" stroke="#fb7185" />
       </svg>
-    </header>
+    </section>
 
-    <main>
-      <!-- Apps & Mobile Games -->
-      <details class="venture-section">
-        <summary class="section-toggle">
-          <div class="section-title-group">
-            <div class="section-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                <line x1="12" y1="18" x2="12.01" y2="18"></line>
-              </svg>
-            </div>
-            <h2>Apps & Mobile Games</h2>
-            <span class="count-pill">3</span>
-          </div>
-          <div class="chevron-wrap">
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </div>
-        </summary>
-        <div class="section-content">
-          <div class="grid">
-            <!-- Pulse -->
-            <a class="card" href="https://pulseekggame.com" target="_blank" rel="noopener">
-              <div class="card-top">
-                <span class="tag tag-game">iOS & Android Game</span>
-                <h3>Pulse</h3>
-                <p>
-                  A minimalist, EKG-themed one-touch arcade game. Time your taps, survive rising frequencies, and unlock commendations.
-                </p>
-              </div>
-              <div class="card-link">Visit product page <span>→</span></div>
-            </a>
+    <!-- OPTION 2 -->
+    <section class="option-block">
+      <div class="option-label">Option 2 — Orbital Horizon (Aurora Sweep & Pillar Nodes)</div>
+      <h2 class="hero-title">Piselli Ventures</h2>
+      <p class="hero-bio">
+        The creative and entrepreneurial hub of Ryan Piselli—spanning mobile applications, indie games, novels, and youth wrestling.
+      </p>
 
-            <!-- Short Circuit -->
-            <a class="card" href="https://rjpiselli.github.io/shortcircuit-publications/" target="_blank" rel="noopener">
-              <div class="card-top">
-                <span class="tag tag-game">iOS Arcade Game</span>
-                <h3>Short Circuit</h3>
-                <p>
-                  Navigate high-voltage PCB traces in a fast-paced circuit-board maze runner. Climb the ranks from Solder Slinger to Ohm Land Security.
-                </p>
-              </div>
-              <div class="card-link">Visit product page <span>→</span></div>
-            </a>
-
-            <!-- Little Things -->
-            <a class="card" href="https://rjpiselli.github.io/little-things-support/" target="_blank" rel="noopener">
-              <div class="card-top">
-                <span class="tag tag-app">iOS & Android App</span>
-                <h3>Little Things</h3>
-                <p>
-                  Thoughtful, randomized reminders designed to help you stay intentional with the people and moments that matter most.
-                </p>
-              </div>
-              <div class="card-link">Visit product page <span>→</span></div>
-            </a>
-          </div>
-          <p class="section-note">
-            App & game support inquiries: <a href="mailto:appsupport@piselli.us">appsupport@piselli.us</a>
-          </p>
+      <div class="horizon-wrapper" aria-hidden="true">
+        <div class="horizon-track">
+          <div class="horizon-sweep"></div>
+          <span class="horizon-node node-1"></span>
+          <span class="horizon-node node-2"></span>
+          <span class="horizon-node node-3"></span>
         </div>
-      </details>
-
-      <!-- Books & Writing -->
-      <details class="venture-section">
-        <summary class="section-toggle">
-          <div class="section-title-group">
-            <div class="section-icon icon-books" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-              </svg>
-            </div>
-            <h2>Books & Writing</h2>
-            <span class="count-pill">1</span>
-          </div>
-          <div class="chevron-wrap">
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </div>
-        </summary>
-        <div class="section-content">
-          <div class="grid">
-            <!-- The Dark Before the Dawn -->
-            <a class="card card-book" href="https://thedarkbeforethedawn.com" target="_blank" rel="noopener">
-              <div class="card-top">
-                <span class="tag tag-book">Novel</span>
-                <h3>The Dark Before the Dawn</h3>
-                <p>
-                  Official home for the novel—featuring synopsis details, updates, and reader resources.
-                </p>
-              </div>
-              <div class="card-link">Explore the book <span>→</span></div>
-            </a>
-          </div>
-        </div>
-      </details>
-
-      <!-- Athletics & Mentoring -->
-      <details class="venture-section">
-        <summary class="section-toggle">
-          <div class="section-title-group">
-            <div class="section-icon icon-club" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <h2>Athletics & Mentoring</h2>
-            <span class="count-pill">1</span>
-          </div>
-          <div class="chevron-wrap">
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </div>
-        </summary>
-        <div class="section-content">
-          <div class="grid">
-            <!-- Dog Pound Wrestling Club -->
-            <a class="card card-club" href="https://www.dogpoundwrestlingclub.com" target="_blank" rel="noopener">
-              <div class="card-top">
-                <span class="tag tag-club">Youth Wrestling Club</span>
-                <h3>Dog Pound Wrestling Club</h3>
-                <p>
-                  Building grit, fundamentals, and character on and off the mat. Based in Williamsport, PA, developing disciplined young athletes for regional and national competition.
-                </p>
-              </div>
-              <div class="card-link">Visit club site <span>→</span></div>
-            </a>
-          </div>
-        </div>
-      </details>
-    </main>
-
-    <footer>
-      <div>© <span id="year"></span> Piselli Ventures. All rights reserved.</div>
-      <div class="footer-links">
-        <a href="mailto:ryan@piselli.us">ryan@piselli.us</a>
       </div>
-    </footer>
+    </section>
+
+    <!-- OPTION 3 -->
+    <section class="option-block">
+      <div class="option-label">Option 3 — Geometric Kinetic Wave (Dual-Harmonic Drift)</div>
+      <h2 class="hero-title">Piselli Ventures</h2>
+      <p class="hero-bio">
+        The creative and entrepreneurial hub of Ryan Piselli—spanning mobile applications, indie games, novels, and youth wrestling.
+      </p>
+
+      <div class="wave-divider" aria-hidden="true">
+        <svg class="wave-svg" viewBox="0 0 1200 44" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="50%" stop-color="#34d399" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+          </defs>
+          <!-- Repeating 300px seamless sine paths across 1200px (600px half-cycle) -->
+          <path class="wave-secondary" d="M 0 22 Q 75 6, 150 22 T 300 22 T 450 22 T 600 22 T 750 22 T 900 22 T 1050 22 T 1200 22" />
+          <path class="wave-primary" d="M 0 22 Q 75 38, 150 22 T 300 22 T 450 22 T 600 22 T 750 22 T 900 22 T 1050 22 T 1200 22" />
+        </svg>
+      </div>
+    </section>
   </div>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Subtle cursor-following glow on venture cards
-    document.querySelectorAll(".card").forEach((card) => {
-      card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-      });
-    });
-  </script>
 </body>
 </html>
