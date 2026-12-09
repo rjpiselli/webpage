@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ryan Piselli — Apps, Games & Writing</title>
-  <meta name="description" content="Official hub for Ryan Piselli's mobile apps, indie games, and novels." />
+  <title>Ryan Piselli — Apps, Writing & Coaching</title>
+  <meta name="description" content="Official hub for Ryan Piselli's mobile apps, indie games, novels, and youth wrestling club." />
   <style>
     :root {
       --bg: #0b0e14;
@@ -14,10 +14,10 @@
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
       --badge-app: #38bdf8;
       --badge-game: #34d399;
       --badge-book: #f59e0b;
+      --badge-club: #f43f5e;
     }
 
     * {
@@ -44,7 +44,7 @@
     header {
       padding: 3rem 0 2.5rem;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 3rem;
+      margin-bottom: 2.5rem;
     }
 
     .eyebrow {
@@ -65,38 +65,107 @@
     }
 
     .bio {
-      max-width: 640px;
+      max-width: 650px;
       font-size: 1.1rem;
       color: var(--text-muted);
     }
 
-    /* Section Headings */
-    .section-header {
+    /* Collapsible Sections */
+    details.venture-section {
+      background: rgba(19, 24, 34, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 1.25rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    details.venture-section[open] {
+      background: rgba(19, 24, 34, 0.85);
+      border-color: #313d54;
+    }
+
+    summary.section-toggle {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.35rem 1.6rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 1.5rem;
+      user-select: none;
     }
 
-    h2 {
+    summary.section-toggle::-webkit-details-marker {
+      display: none;
+    }
+
+    summary.section-toggle:hover h2 {
+      color: var(--accent);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    summary.section-toggle h2 {
       font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: -0.01em;
+      transition: color 0.15s ease;
+    }
+
+    .count-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--text-muted);
+      transition: transform 0.22s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    details.venture-section[open] .chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .section-content {
+      padding: 0.25rem 1.6rem 1.6rem;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Venture Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 3.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.75rem;
+      border-radius: 12px;
+      padding: 1.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -112,7 +181,7 @@
     }
 
     .card-top {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
     }
 
     .tag {
@@ -123,7 +192,7 @@
       text-transform: uppercase;
       padding: 0.25rem 0.6rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .tag-game {
@@ -141,15 +210,20 @@
       background: rgba(245, 158, 11, 0.12);
     }
 
+    .tag-club {
+      color: var(--badge-club);
+      background: rgba(244, 63, 94, 0.12);
+    }
+
     .card h3 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       margin-bottom: 0.5rem;
       letter-spacing: -0.01em;
     }
 
     .card p {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
     }
 
@@ -173,6 +247,7 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
+      margin-top: 2.5rem;
       padding-top: 2rem;
       display: flex;
       flex-wrap: wrap;
@@ -205,70 +280,118 @@
       <div class="eyebrow">piselli.us</div>
       <h1>Ryan Piselli</h1>
       <p class="bio">
-        Indie app developer, game creator, and novelist. Explore my current mobile applications, arcade games, and written works below.
+        Indie app developer, game creator, novelist, and youth wrestling director. Select a category below to explore my active projects and ventures.
       </p>
     </header>
 
     <main>
-      <div class="section-header">
-        <h2>Apps & Mobile Games</h2>
-      </div>
-
-      <section class="grid">
-        <!-- Pulse -->
-        <a class="card" href="https://pulseekggame.com" target="_blank" rel="noopener">
-          <div class="card-top">
-            <span class="tag tag-game">iOS & Android Game</span>
-            <h3>Pulse</h3>
-            <p>
-              A minimalist, EKG-themed one-touch arcade game. Time your taps, survive rising frequencies, and unlock commendations.
-            </p>
+      <!-- Apps & Mobile Games -->
+      <details class="venture-section">
+        <summary class="section-toggle">
+          <div class="section-title-group">
+            <h2>Apps & Mobile Games</h2>
+            <span class="count-pill">3</span>
           </div>
-          <div class="card-link">Visit product page <span>→</span></div>
-        </a>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="section-content">
+          <div class="grid">
+            <!-- Pulse -->
+            <a class="card" href="https://pulseekggame.com" target="_blank" rel="noopener">
+              <div class="card-top">
+                <span class="tag tag-game">iOS & Android Game</span>
+                <h3>Pulse</h3>
+                <p>
+                  A minimalist, EKG-themed one-touch arcade game. Time your taps, survive rising frequencies, and unlock commendations.
+                </p>
+              </div>
+              <div class="card-link">Visit product page <span>→</span></div>
+            </a>
 
-        <!-- Short Circuit -->
-        <a class="card" href="https://rjpiselli.github.io/shortcircuit-publications/" target="_blank" rel="noopener">
-          <div class="card-top">
-            <span class="tag tag-game">iOS Arcade Game</span>
-            <h3>Short Circuit</h3>
-            <p>
-              Navigate high-voltage PCB traces in a fast-paced circuit-board maze runner. Climb the ranks from Solder Slinger to Ohm Land Security.
-            </p>
+            <!-- Short Circuit -->
+            <a class="card" href="https://rjpiselli.github.io/shortcircuit-publications/" target="_blank" rel="noopener">
+              <div class="card-top">
+                <span class="tag tag-game">iOS Arcade Game</span>
+                <h3>Short Circuit</h3>
+                <p>
+                  Navigate high-voltage PCB traces in a fast-paced circuit-board maze runner. Climb the ranks from Solder Slinger to Ohm Land Security.
+                </p>
+              </div>
+              <div class="card-link">Visit product page <span>→</span></div>
+            </a>
+
+            <!-- Little Things -->
+            <a class="card" href="https://rjpiselli.github.io/little-things-support/" target="_blank" rel="noopener">
+              <div class="card-top">
+                <span class="tag tag-app">iOS & Android App</span>
+                <h3>Little Things</h3>
+                <p>
+                  Thoughtful, randomized reminders designed to help you stay intentional with the people and moments that matter most.
+                </p>
+              </div>
+              <div class="card-link">Visit product page <span>→</span></div>
+            </a>
           </div>
-          <div class="card-link">Visit product page <span>→</span></div>
-        </a>
+        </div>
+      </details>
 
-        <!-- Little Things -->
-        <a class="card" href="https://rjpiselli.github.io/little-things-support/" target="_blank" rel="noopener">
-          <div class="card-top">
-            <span class="tag tag-app">iOS & Android App</span>
-            <h3>Little Things</h3>
-            <p>
-              Thoughtful, randomized reminders designed to help you stay intentional with the people and moments that matter most.
-            </p>
+      <!-- Books & Writing -->
+      <details class="venture-section">
+        <summary class="section-toggle">
+          <div class="section-title-group">
+            <h2>Books & Writing</h2>
+            <span class="count-pill">1</span>
           </div>
-          <div class="card-link">Visit product page <span>→</span></div>
-        </a>
-      </section>
-
-      <div class="section-header">
-        <h2>Books & Writing</h2>
-      </div>
-
-      <section class="grid">
-        <!-- The Dark Before the Dawn -->
-        <a class="card" href="https://thedarkbeforethedawn.com" target="_blank" rel="noopener">
-          <div class="card-top">
-            <span class="tag tag-book">Novel</span>
-            <h3>The Dark Before the Dawn</h3>
-            <p>
-              Official home for the novel—featuring synopsis details, updates, and reader resources.
-            </p>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="section-content">
+          <div class="grid">
+            <!-- The Dark Before the Dawn -->
+            <a class="card" href="https://thedarkbeforethedawn.com" target="_blank" rel="noopener">
+              <div class="card-top">
+                <span class="tag tag-book">Novel</span>
+                <h3>The Dark Before the Dawn</h3>
+                <p>
+                  Official home for the novel—featuring synopsis details, updates, and reader resources.
+                </p>
+              </div>
+              <div class="card-link">Explore the book <span>→</span></div>
+            </a>
           </div>
-          <div class="card-link">Explore the book <span>→</span></div>
-        </a>
-      </section>
+        </div>
+      </details>
+
+      <!-- Athletics & Mentoring -->
+      <details class="venture-section">
+        <summary class="section-toggle">
+          <div class="section-title-group">
+            <h2>Athletics & Mentoring</h2>
+            <span class="count-pill">1</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="section-content">
+          <div class="grid">
+            <!-- Dog Pound Wrestling Club -->
+            <a class="card" href="https://www.dogpoundwrestlingclub.com" target="_blank" rel="noopener">
+              <div class="card-top">
+                <span class="tag tag-club">Youth Wrestling Club</span>
+                <h3>Dog Pound Wrestling Club</h3>
+                <p>
+                  Building grit, fundamentals, and character on and off the mat. Based in Williamsport, PA, developing disciplined young athletes for regional and national competition.
+                </p>
+              </div>
+              <div class="card-link">Visit club site <span>→</span></div>
+            </a>
+          </div>
+        </div>
+      </details>
     </main>
 
     <footer>
