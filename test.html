@@ -97,7 +97,7 @@
     /* Header / Hero */
     header {
       padding: 2.75rem 0 1.75rem;
-      margin-bottom: 2.25rem;
+      margin-bottom: 2.5rem;
       position: relative;
     }
 
@@ -255,33 +255,76 @@
       100% { left: 72%; opacity: 0.65; }
     }
 
-    /* Collapsible Sections */
+    /* =========================================
+       ELEVATED COLLAPSIBLE VENTURE SECTIONS
+       ========================================= */
     details.venture-section {
-      background: linear-gradient(180deg, rgba(20, 27, 41, 0.72) 0%, rgba(13, 18, 28, 0.85) 100%);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      --sec-color: #38bdf8;
+      --sec-glow: rgba(56, 189, 248, 0.14);
+      position: relative;
+      background:
+        radial-gradient(460px circle at 100% 0%, var(--sec-glow), transparent 65%),
+        linear-gradient(180deg, rgba(20, 27, 41, 0.82) 0%, rgba(12, 17, 27, 0.92) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      margin-bottom: 1.25rem;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+      border-radius: 18px;
+      margin-bottom: 1.65rem;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.22s ease;
+    }
+
+    details.venture-section.sec-books {
+      --sec-color: #fbbf24;
+      --sec-glow: rgba(251, 191, 36, 0.13);
+    }
+
+    details.venture-section.sec-club {
+      --sec-color: #fb7185;
+      --sec-glow: rgba(251, 113, 133, 0.14);
+    }
+
+    /* Left category accent bar */
+    details.venture-section::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      left: 0;
+      width: 3px;
+      border-radius: 0 4px 4px 0;
+      background: var(--sec-color);
+      opacity: 0.65;
+      box-shadow: 0 0 12px var(--sec-color);
+      transition: opacity 0.25s ease, top 0.25s ease, bottom 0.25s ease;
     }
 
     details.venture-section:hover {
-      border-color: rgba(148, 163, 184, 0.28);
+      border-color: rgba(148, 163, 184, 0.3);
+      transform: translateY(-2px);
+    }
+
+    details.venture-section:hover::before,
+    details.venture-section[open]::before {
+      opacity: 1;
+      top: 12px;
+      bottom: 12px;
     }
 
     details.venture-section[open] {
-      border-color: rgba(56, 189, 248, 0.35);
-      box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.65), 0 0 24px -8px rgba(56, 189, 248, 0.16);
+      border-color: color-mix(in srgb, var(--sec-color) 42%, transparent);
+      box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.75), 0 0 28px -10px var(--sec-glow);
+      transform: none;
     }
 
     summary.section-toggle {
       list-style: none;
       cursor: pointer;
-      padding: 1.35rem 1.65rem;
+      padding: 1.85rem 2rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 1.25rem;
       user-select: none;
     }
 
@@ -289,36 +332,50 @@
       display: none;
     }
 
-    .section-title-group {
+    .section-left {
       display: flex;
-      align-items: center;
-      gap: 0.9rem;
+      align-items: flex-start;
+      gap: 1.15rem;
     }
 
     .section-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: var(--accent);
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--sec-color);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
     }
 
     summary.section-toggle:hover .section-icon {
-      transform: scale(1.06);
-      background: rgba(56, 189, 248, 0.12);
+      transform: scale(1.05);
+      background: color-mix(in srgb, var(--sec-color) 14%, transparent);
+      border-color: color-mix(in srgb, var(--sec-color) 35%, transparent);
     }
 
-    .icon-books { color: var(--badge-book); }
-    .icon-club { color: var(--badge-club); }
+    .section-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .section-heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem;
+    }
 
     summary.section-toggle h2 {
-      font-size: 1.22rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-size: 1.42rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      color: #f8fafc;
       transition: color 0.15s ease;
     }
 
@@ -327,27 +384,94 @@
     }
 
     .count-pill {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      color: var(--text-muted);
-      background: rgba(7, 9, 14, 0.7);
-      border: 1px solid var(--border);
-      padding: 0.18rem 0.6rem;
+      letter-spacing: 0.04em;
+      color: var(--sec-color);
+      background: color-mix(in srgb, var(--sec-color) 12%, rgba(7, 9, 14, 0.85));
+      border: 1px solid color-mix(in srgb, var(--sec-color) 28%, transparent);
+      padding: 0.16rem 0.62rem;
       border-radius: 999px;
     }
 
+    .section-summary-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .preview-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+    }
+
+    .preview-chip {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: rgba(248, 250, 252, 0.75);
+      background: rgba(7, 9, 14, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 0.18rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    details.venture-section[open] .preview-chips {
+      display: none;
+    }
+
+    .section-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+    }
+
+    .toggle-hint {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    summary.section-toggle:hover .toggle-hint {
+      color: var(--sec-color);
+    }
+
+    .toggle-hint::after {
+      content: "Explore";
+    }
+
+    details.venture-section[open] .toggle-hint::after {
+      content: "Close";
+    }
+
+    @media (max-width: 600px) {
+      summary.section-toggle {
+        padding: 1.45rem 1.35rem;
+      }
+      .toggle-hint {
+        display: none;
+      }
+    }
+
     .chevron-wrap {
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background: rgba(255, 255, 255, 0.03);
-      transition: background-color 0.2s ease;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     summary.section-toggle:hover .chevron-wrap {
-      background: rgba(56, 189, 248, 0.12);
+      background: color-mix(in srgb, var(--sec-color) 14%, transparent);
+      border-color: color-mix(in srgb, var(--sec-color) 35%, transparent);
     }
 
     .chevron {
@@ -357,14 +481,24 @@
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s ease;
     }
 
+    summary.section-toggle:hover .chevron,
+    details.venture-section[open] .chevron {
+      color: var(--sec-color);
+    }
+
     details.venture-section[open] .chevron {
       transform: rotate(180deg);
-      color: var(--accent);
     }
 
     .section-content {
-      padding: 0.25rem 1.65rem 1.65rem;
+      padding: 0.25rem 2rem 2rem;
       animation: slideReveal 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (max-width: 600px) {
+      .section-content {
+        padding: 0.25rem 1.35rem 1.5rem;
+      }
     }
 
     @keyframes slideReveal {
@@ -379,9 +513,9 @@
     }
 
     .section-note {
-      margin-top: 1.2rem;
-      padding-top: 0.95rem;
-      border-top: 1px dashed rgba(148, 163, 184, 0.15);
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px dashed rgba(148, 163, 184, 0.16);
       font-size: 0.85rem;
       color: var(--text-muted);
       display: flex;
@@ -633,7 +767,7 @@
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      margin-top: 3rem;
+      margin-top: 3.25rem;
       padding-top: 2rem;
       display: flex;
       flex-wrap: wrap;
@@ -708,22 +842,37 @@
 
           <main>
             <!-- Apps & Mobile Games -->
-            <details class="venture-section">
+            <details class="venture-section sec-apps">
               <summary class="section-toggle">
-                <div class="section-title-group">
+                <div class="section-left">
                   <div class="section-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
                       <line x1="12" y1="18" x2="12.01" y2="18"></line>
                     </svg>
                   </div>
-                  <h2>Apps & Mobile Games</h2>
-                  <span class="count-pill">3</span>
+                  <div class="section-meta">
+                    <div class="section-heading-row">
+                      <h2>Apps & Mobile Games</h2>
+                      <span class="count-pill">3 Ventures</span>
+                    </div>
+                    <p class="section-summary-desc">
+                      Original iOS and Android utility apps and reflex-driven arcade games.
+                    </p>
+                    <div class="preview-chips">
+                      <span class="preview-chip">Pulse</span>
+                      <span class="preview-chip">Short Circuit</span>
+                      <span class="preview-chip">Little Things</span>
+                    </div>
+                  </div>
                 </div>
-                <div class="chevron-wrap">
-                  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
+                <div class="section-right">
+                  <span class="toggle-hint" aria-hidden="true"></span>
+                  <div class="chevron-wrap">
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
                 </div>
               </summary>
               <div class="section-content">
@@ -771,22 +920,35 @@
             </details>
 
             <!-- Books & Writing -->
-            <details class="venture-section">
+            <details class="venture-section sec-books">
               <summary class="section-toggle">
-                <div class="section-title-group">
-                  <div class="section-icon icon-books" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <div class="section-left">
+                  <div class="section-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
                       <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
                     </svg>
                   </div>
-                  <h2>Books & Writing</h2>
-                  <span class="count-pill">1</span>
+                  <div class="section-meta">
+                    <div class="section-heading-row">
+                      <h2>Books & Writing</h2>
+                      <span class="count-pill">1 Venture</span>
+                    </div>
+                    <p class="section-summary-desc">
+                      Long-form fiction, character-driven storytelling, and companion reader hubs.
+                    </p>
+                    <div class="preview-chips">
+                      <span class="preview-chip">The Dark Before the Dawn</span>
+                    </div>
+                  </div>
                 </div>
-                <div class="chevron-wrap">
-                  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
+                <div class="section-right">
+                  <span class="toggle-hint" aria-hidden="true"></span>
+                  <div class="chevron-wrap">
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
                 </div>
               </summary>
               <div class="section-content">
@@ -807,21 +969,34 @@
             </details>
 
             <!-- Athletics & Mentoring -->
-            <details class="venture-section">
+            <details class="venture-section sec-club">
               <summary class="section-toggle">
-                <div class="section-title-group">
-                  <div class="section-icon icon-club" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <div class="section-left">
+                  <div class="section-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                     </svg>
                   </div>
-                  <h2>Athletics & Mentoring</h2>
-                  <span class="count-pill">1</span>
+                  <div class="section-meta">
+                    <div class="section-heading-row">
+                      <h2>Athletics & Mentoring</h2>
+                      <span class="count-pill">1 Venture</span>
+                    </div>
+                    <p class="section-summary-desc">
+                      Youth wrestling instruction, competitive development, and leadership in Williamsport, PA.
+                    </p>
+                    <div class="preview-chips">
+                      <span class="preview-chip">Dog Pound Wrestling Club</span>
+                    </div>
+                  </div>
                 </div>
-                <div class="chevron-wrap">
-                  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
+                <div class="section-right">
+                  <span class="toggle-hint" aria-hidden="true"></span>
+                  <div class="chevron-wrap">
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
                 </div>
               </summary>
               <div class="section-content">
